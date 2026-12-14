@@ -1,5 +1,14 @@
 # Kimi Work ↔ DSH 桥接
 
+> **⚠️ 已归档（Archived）**：本项目已停止维护，不再继续开发。
+>
+> - **原因**：目前已不再使用 Kimi Work，且跨 Agent 协作与 DSH 会话调度已被 [Agent HUD](https://agenthud.app/)（原生 DSH 插件 + 内置 MCP 互发消息）完整覆盖。
+> - **保留价值（可供日后写 DSH 插件参考）**：
+>   - DSH 宿主服务与装载契约：[`docs/impl-contracts.md`](docs/impl-contracts.md)
+>   - 绕过 DSH ESM 模块缓存的免重启热部署脚本：[`tools/deploy-dsh-plugin.mjs`](tools/deploy-dsh-plugin.mjs)
+>   - DSH 侧无头 HTTP/REST + MCP 网关实现（含 `allowedRoots` 白名单与文件快照）：[`dsh-plugin/`](dsh-plugin)
+>   - 假宿主冒烟与真实 profile 入口验证套件：[`tools/smoke-bridge.mjs`](tools/smoke-bridge.mjs)、[`tools/verify-plugin.mjs`](tools/verify-plugin.mjs)
+
 让 **Kimi Work** 把活派给本机的 **DSH（DeepSeek Harness）** 去跑，并把 Kimi 这边产出的文件送到 DSH 手上。
 
 - 派发是**异步**的：调用成功 = 任务已入列，DSH 会新开一个独立会话立刻开跑。
